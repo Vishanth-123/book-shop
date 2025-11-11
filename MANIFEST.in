@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include book_shop *.css
+recursive-include book_shop *.csv
+recursive-include book_shop *.html
+recursive-include book_shop *.ico
+recursive-include book_shop *.js
+recursive-include book_shop *.json
+recursive-include book_shop *.md
+recursive-include book_shop *.png
+recursive-include book_shop *.py
+recursive-include book_shop *.svg
+recursive-include book_shop *.txt
+recursive-exclude book_shop *.pyc

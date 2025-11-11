@@ -1,0 +1,417 @@
+{% extends "templates/Layout/customweb.html" %}
+
+{% block loader %}
+<!-- {% include "/templates/pages/homepageloader.html" %} -->
+{% endblock %}
+
+{% block content %}
+<input type="hidden" name="hdnPublisher" id="hdnPublisherFilter" value="" />
+<input type="hidden" name="hdnBrand" id="hdnBrandFilter" value="" />
+<input type="hidden" name="hdnAuthor" id="hdnAuthor" value="{{author_name.name}}" />
+<input type="hidden" name="hdnAuthorFilter" id="hdnAuthorFilter" value="{% if author_filter %}{{author_filter}}{% endif %}">
+<input type="hidden" name="hdnMinFilter" id="hdnMinFilter" value="{% if minPrice %}{{minPrice}}{% endif %}" />
+<input type="hidden" name="hdnMaxFilter" id="hdnMaxFilter" value="{% if maxPrice %}{{maxPrice}}{% endif %}" />
+<input type="hidden" name="hdnSortFilter" id="hdnSortFilter" value="{% if sort %}{{sort}}{% endif %}">
+<input type="hidden" name="hdnRatings" id="hdnRatings" value="{% if rating %}{{rating}}{% endif %}">
+<input type="hidden" name="hdnPage" id="hdnPage" value="{{page_no}}">
+
+{% if attribute %}{% for item in attribute %}
+<input type="hidden" name="hdnAttrFilter" id="hdnAttrFilter" data-attribute="{{item.attribute}}" value="{{item.value}}">
+{% endfor %}{% else %}
+<input type="hidden" name="hdnAttrFilter" id="hdnAttrFilter" value="">{% endif %}
+<div class="filter-slide">
+	<div id="FiltersList" data-off-canvas="filter-slider left overlay">
+		<div class="mobile-filters"></div>
+	</div>
+</div>
+
+<section class="page-title-area" style="display:none" >
+	<div class="page-title-overlay">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12 col-sm-12 col-xs-12">
+					<div class="page-title">
+						<h3>{{title}}</h3>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<div class="title-breadcrumb">
+	<div class="container-fluid">
+		<div class="row">
+			 <div class="col-md-12 col-sm-12 col-xs-12">
+                    <ol class="breadcrumb">                        
+                        <li><a href="/"> <i class="fa fa-home" aria-hidden="true"></i></a></li>
+                            <li><a href="/authors">Authors</a></li>
+		                    <li><a >{{title}}</a></li>
+                    </ol>
+                </div>
+			<div class="col-md-12 col-sm-12 col-xs-12" style="position: relative;">
+				<h3 >{{title}}</h3>
+				<div class="product-title product-sort-options hidden-xs">
+					<div class="sortType">
+						<label>Sort By</label>
+						<ul>
+							<li><a class="dropdown-item" data-id="relevance" onclick="sortProducts(this)">Relevance</a></li>
+							<li><a class="dropdown-item" data-id="name_asc" onclick="sortProducts(this)">Name: A-Z</a></li>
+							<li><a class="dropdown-item" data-id="name_desc" onclick="sortProducts(this)">Name: Z-A</a></li>
+							<li><a class="dropdown-item" data-id="price_asc" onclick="sortProducts(this)">Price: Low to High</a></li>
+							<li><a class="dropdown-item" data-id="price_desc" onclick="sortProducts(this)">Price: High to Low</a></li>
+						</ul>
+						
+					</div>
+					
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="product-list-area section-padding">
+	<div class="mob-filters">
+		<div style="border-right: 1px solid #eee;">
+			<a class="btn-block" onclick="show_mobile_filters()"><i class="fa fa-filter"></i>Filters</a>
+		</div>
+		<div>
+			<a class="btn-block" onclick="show_mobile_sort_options()"><i class="fa fa-sort"></i>Sort</a>
+			
+		</div>
+	</div>
+	<div >
+		
+		<div class="row  mobile-row">
+			<div class="col-md-3 col-sm-3 col-xs-12 hidden-xs" id="ProductFilters">
+				
+				
+				<div class="other-filters" style="float:left">
+					<div class="filter">
+						<h3>Custom Price Range</h3>
+						<div class="customPrice">
+							<div class="custom">
+								<input type="number" name="minPrice" id="minPrice" placeholder="Min" value="{% if minPrice %}{{minPrice}}{% endif %}" />
+							</div>
+							<div class="custom">
+								<input type="number" name="maxPrice" id="maxPrice" placeholder="Max" value="{% if maxPrice %}{{maxPrice}}{% endif %}" />
+							</div>
+							<div class="custom">
+								<input type="button" onclick="search_custom_price()" value="GO" class="btn btn-default">
+							</div>                     
+						</div>
+					</div> 
+					<div class="filter">
+						<h3>Ratings <span class="fa fa-chevron-up accr-action" onclick="accrod(this)"></span></h3>
+						<div class="rating_list accr-items">
+							<label class="radio-container">
+								<input type="radio" name="ratings" value="4" onclick="select_rating(this)">
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star"></span> 
+								<span class="txt">&amp; more</span>
+								<span class="checkmark"></span>
+							</label>
+							<label class="radio-container">
+								<input type="radio" name="ratings" value="3" onclick="select_rating(this)">
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star "></span> 
+								<span class="fa fa-star"></span> 
+								<span class="txt">&amp; more</span>
+								<span class="checkmark"></span>
+							</label>
+							<label class="radio-container">
+								<input type="radio" name="ratings" value="2" onclick="select_rating(this)">
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star "></span> 
+								<span class="fa fa-star "></span> 
+								<span class="fa fa-star"></span> 
+								<span class="txt">&amp; more</span>
+								<span class="checkmark"></span>
+							</label>
+							<label class="radio-container">
+								<input type="radio" name="ratings" value="1" onclick="select_rating(this)">
+								<span class="fa fa-star active"></span> 
+								<span class="fa fa-star "></span> 
+								<span class="fa fa-star "></span> 
+								<span class="fa fa-star "></span> 
+								<span class="fa fa-star"></span> 
+								<span class="txt">&amp; more</span>
+								<span class="checkmark"></span>
+							</label>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+			<div class="col-md-9 col-sm-9 col-xs-12 pad-0">
+				<div style="padding: 0 20px 0 5px;float:left;width:100%;">
+					
+					<div class="child-categories-mobile visible-xs">
+						
+					</div>
+					<div class="child-categories hidden-xs">
+						
+					</div>
+					
+				<div class="row applied-filters">
+                      {%for brand in brandslist%}
+                      <a class="active-filter" onclick="RemoveFilter('brand','{{brand.unique_name}}')">
+                       <span class="active-filter-label">  {{brand.name}}</span>
+                      </a>
+                      {%endfor%}
+                      {%if rating%}
+                      <a class="active-filter" onclick="RemoveFilter('rating','{{rating}}')">
+                       <span class="active-filter-label">  {{rating}} stars & more</span>
+                      </a>
+                      {%endif%}
+                       {%for attribute in attributelist%}
+                      <a class="active-filter" onclick="RemoveFilter('{{attribute.attribute}}','{{attribute.unique_name}}')">
+                       <span class="active-filter-label">  {{attribute.name}}</span>
+                      </a>
+                      {%endfor%}
+                      {%if minPrice%}
+                      {%if maxPrice%}
+                      <a class="active-filter" onclick="RemovePriceFilter()">
+                       <span class="active-filter-label">{{minPrice}} - {{maxPrice}}</span>
+                      </a>
+                      {%else%}
+                       <a class="active-filter" onclick="RemoveFilter('min','{{minPrice}}')">
+                       <span class="active-filter-label">From {{minPrice}}</span>
+                      </a>
+                      {%endif%}
+                      {%else%}
+                      {%if maxPrice%}
+                        <a class="active-filter" onclick="RemoveFilter('max','{{maxPrice}}')">
+                       <span class="active-filter-label">Upto {{maxPrice}}</span>
+                      </a>
+                        {%endif%}
+                      {%endif%}
+                       {%if brandslist or rating or attributelist%}
+                        <a class="active-filter remove-filter" onclick="RemoveAllFilter()">
+                       <span class="active-filter-label"> Remove all filters</span>
+                      </a>
+                       {%endif%}
+                    </div>
+                       <div class="row" id="products-list" >
+                        {% if products %}
+                            {% if product_box %}
+                            {% include product_box %}
+                            {% endif %}
+                            {% set length_cat = catalog_settings.no_of_records_per_page %}
+		                    {% if product_count %}
+		                    {% set length_pro = product_count %}
+		                    {% if  length_pro > length_cat%}
+		                      <div id="list_pagination" style="height: 10%; float: right;padding: 0px 10px"></div>
+		                      {% endif %}
+		                       
+		                       {%endif%}
+                        {% else %}
+                        <div class="no-res" style="margin-right:0 !important">
+                            <div>Sorry! No results found.</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                  
+            </div>
+            </div>
+ </div>
+    <style type="text/css">
+    	
+    	input[type=number]::-webkit-inner-spin-button, 
+    	input[type=number]::-webkit-outer-spin-button { 
+    		-webkit-appearance: none;
+    		appearance: none;
+    		margin: 0; 
+    	}
+    	#list_pagination .btn-info{color:#333;background-color:#fff;border-color:#ddd}#list_pagination{text-align:center;margin-top:40px;width:100%;margin-bottom:40px}#list_pagination .btn-default{background:#fff!important;color:#333!important;border-color:#ddd!important;border-radius:0!important}#list_pagination .btn-info.active{color:#fff;background-color:#31b0d5;border-color:#269abc}button.btn.btn-default.next{margin-left:10px}#list_pagination i.lnr.lnr-chevron-left{margin-right:5px;font-size:11px;margin-left:-5px;color:#000;font-weight:700}#list_pagination i.lnr.lnr-chevron-right{margin-left:2px;font-size:11px;margin-right:-5px;color:#000;font-weight:700}
+    </style>
+
+    <style type="text/css">
+    	.col5{
+    		width: 20%;
+    	}
+    	@media screen and (max-width: 767px){
+    		.col5 {
+    			width: 50%;
+    		}
+    	}
+    </style>
+    {% endblock %}
+    {% block script %}
+     <script src="/assets/cmswebsite/js/cart.js"></script>
+       <script src="/assets/cmswebsite/js/itemlist.js"></script>
+    <!-- <script type="text/javascript" src="/assets/js/socketio.js"></script> -->
+    <!-- <script>
+    	{% include "templates/includes/addtocart.js" %}
+    </script> -->
+    <!-- <script type="text/javascript" src="/assets/cmswebsite/js/jQuery.2.1.4.js"></script> -->
+    <script type="text/javascript">
+    	if (enable_pagination==1){
+		 authors_pagination()
+		}
+		var active_page1=1;
+		var max_pages=0;
+		function authors_pagination(){
+		var page_len = parseInt('{{catalog_settings.no_of_records_per_page}}');
+		var url= ecommerce_baseurl + 'api.author_products_count'
+		var page_len1 = page_len;
+				 $.ajax({
+		    type: 'POST',
+		    Accept: 'application/json',
+		    ContentType: 'application/json;charset=utf-8',
+		    url: window.location.origin + url,
+		    data: {'author': $("#hdnAuthor").val()},
+		    dataType: "json",
+		    async: false,
+		    headers:{
+		        'X-Frappe-CSRF-Token': frappe.csrf_token
+		    },
+		    success: function(data) {  
+		    	if (data.message) {
+            var html = ''
+            var html2 = ''
+            total_items = data.message;
+            let total_records1 = parseInt(total_items)
+            var cus_page_no1 = 1;
+            var page_len = page_len;
+            let count = 0;
+            if (parseInt(total_records1) > 0) {
+                let count = parseInt(total_records1) / parseInt(page_len1);
+                if (count % 1 === 0) {
+                    count = count
+                    max_pages = count
+
+                } else {
+                    count = parseInt(count) + 1;
+                    max_pages = count
+                }
+                if (count) {
+                    html2 += '<button class="btn btn-default prev" onclick="paginate_authorPrev(this)"><i class="lnr lnr-chevron-left"></i>Prev</button>';
+                    for (var i = 0; i < count; i++) {
+                        let active_class = '';
+                        cus_page_no = parseInt($('.paginate').attr('data-id'))
+                         var page_active =  $('#hdnPage').val(); 
+                        if ((i + 1) == page_active)
+                            active_class = 'active'
+                        html2 += '<button onclick="paginate_authornumb(this)" class="btn btn-info paginate ' + active_class + '" data-id="' + (i + 1) + '">' + (i + 1) + '</button>'
+                       
+                    }
+                    html2 += '<button class="btn btn-default next"  onclick="paginate_authorNext(this)" value='+ max_pages +'>Next<i class="lnr lnr-chevron-right"></i></button>';
+                
+                    $('#list_pagination').html(html2)
+                     $('.paginate[data-id="' + parseInt(page_active) + '"]').addClass('active')
+                    if (count > 10) {
+                        $('.paginate').hide();
+                        let arr = [parseInt(page_active), parseInt(page_active) + 1, parseInt(page_active) + 2, parseInt(page_active) + 3, parseInt(page_active) + 4, parseInt(page_active) + 5, parseInt(page_active) + 6, parseInt(page_active) + 7, parseInt(page_active) + 8, parseInt(page_active) + 9];
+                        let pg = 1;
+                        for (var i = 0; i < 10; i++) {
+                            if (arr[i] > parseInt(count)) {
+                                arr[i] = parseInt(page_active) - pg;
+                                pg = pg + 1;
+                            }
+                        }
+                        $(arr).each(function(k, v) {
+                            $('.paginate[data-id="' + v + '"]').show();
+                        })
+                    }
+                }
+            }
+        } 
+		    }
+			});
+		}
+	function paginate_authornumb(e) {
+    cus_page_no1 = $(e).attr('data-id')
+    active_page1 = cus_page_no1 
+     var sortType = $(e).attr('data-id');
+    $('#hdnPage').val(sortType);
+    filters();
+    Pagination();
+}
+
+function paginate_authorNext(e) {
+    max_pages = $(e).val();
+    var pages = $('#hdnPage').val();
+    if(parseInt(pages)+1 <= max_pages){
+        cus_page_no1 = parseInt(pages)+1;
+        active_page1 = cus_page_no1
+        $('#hdnPage').val(active_page1);
+          filters();
+    Pagination();
+    }
+}
+
+function paginate_authorPrev(e) {
+    var pages = $('#hdnPage').val();
+    if(pages>1){
+     cus_page_no1 = parseInt(pages) - 1;
+     active_page1 = cus_page_no1
+      $('#hdnPage').val(active_page1);
+       filters();
+     Pagination();
+    }
+}
+	function authors_filters() {
+    try{
+        var minValue = $('#minPrice').val();
+        var maxValue = $('#maxPrice').val();
+        var pagination_filter = $('#hdnPage').val();
+        var url = window.location.pathname;
+        var ratings = $('#hdnRatings').val(); 
+         if(maxValue == ''){
+            maxValue = $('#hdnCustomPrice').val();
+        }
+       
+        
+       
+        if (minValue != '' && parseInt(minValue) > 0) {
+            if (url.indexOf('?') != -1)
+                url += "&min=" + minValue;
+            else
+                url += "?min=" + minValue;
+        }
+        if (maxValue != '' && parseInt(maxValue) > 0) {
+            if (url.indexOf('?') != -1)
+                url += "&max=" + maxValue;
+            else
+                url += "?max=" + maxValue;
+        }
+        if (enable_pagination==1){
+            if (pagination_filter != '' && pagination_filter != null && pagination_filter != undefined) {
+               if (url.indexOf('?') != -1)
+                    url += "&page=" + pagination_filter;
+                else
+                    url += "?page=" + pagination_filter;
+            }
+        }
+        var sortOrder = $('#hdnSortFilter').val();
+        if (sortOrder != null && sortOrder != undefined && sortOrder != '') {
+            if (url.indexOf('?') != -1)
+                url += "&sort=" + sortOrder;
+            else
+                url += "?sort=" + sortOrder;
+        }
+        
+        if (ratings != '' && ratings != null && ratings != undefined) {
+            if (url.indexOf('?') != -1)
+                url += "&rating=" + ratings;
+            else
+                url += "?rating=" + ratings;
+        }
+        console.log("-----url")
+        console.log(url)
+        window.location.href = url;
+    }
+    catch(e){   
+       logging_the_error(e,"cmswebsite.cmswebsite.public.js.itemlist.filters"); 
+       }
+}
+    </script>
+    {% endblock %}
+    <!-- this is a sample default web page template -->
+

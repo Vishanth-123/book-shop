@@ -1,0 +1,37 @@
+{
+ "creation": "2021-10-12 15:09:06.474356",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "author",
+  "author_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "author",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Author",
+   "options": "Author",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "author.author_name",
+   "fieldname": "author_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Author Name",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "modified": "2021-10-12 15:09:06.474356",
+ "modified_by": "Administrator",
+ "module": "Book Shop",
+ "name": "Discount Author",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,37 @@
+{
+ "fields": [
+  {
+   "reqd": 1,
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "options": "Publisher",
+   "label": "Publisher",
+   "fieldname": "publisher"
+  },
+  {
+   "fetch_from": "publisher.publisher_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Publisher Name",
+   "read_only": 1,
+   "fieldname": "publisher_name"
+  }
+ ],
+ "module": "Book Shop",
+ "modified_by": "Administrator",
+ "name": "Discount Publisher",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "istable": 1,
+ "field_order": [
+  "publisher",
+  "publisher_name"
+ ],
+ "engine": "InnoDB",
+ "sort_order": "DESC",
+ "permissions": [],
+ "owner": "Administrator",
+ "creation": "2021-10-12 15:10:15.756985",
+ "modified": "2021-10-12 15:10:15.756985",
+ "sort_field": "modified"
+}
